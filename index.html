@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>HY-아리 | SK하이닉스 온보딩 도우미</title>
+<meta name="description" content="신입사원의 일상과 성장을 돕는 AI 온보딩 챗봇, HY-아리">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%A3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="mascot-face" viewBox="0 0 120 130">
+      <path d="M48 18 Q51 4 57 16 Q60 1 64 16 Q70 4 72 18 Z" fill="#F2B705"/>
+      <ellipse cx="60" cy="58" rx="40" ry="38" fill="#FFD23F"/>
+      <ellipse cx="60" cy="46" rx="34" ry="20" fill="#FFE08A" opacity="0.55"/>
+      <ellipse cx="28" cy="68" rx="8" ry="5" fill="#FF8C7A" opacity="0.55"/>
+      <ellipse cx="92" cy="68" rx="8" ry="5" fill="#FF8C7A" opacity="0.55"/>
+      <circle cx="42" cy="56" r="11" fill="#fff"/>
+      <circle cx="78" cy="56" r="11" fill="#fff"/>
+      <circle cx="43" cy="57" r="6" fill="#5B3A29"/>
+      <circle cx="79" cy="57" r="6" fill="#5B3A29"/>
+      <circle cx="45.5" cy="54" r="2" fill="#fff"/>
+      <circle cx="81.5" cy="54" r="2" fill="#fff"/>
+      <circle cx="42" cy="56" r="15" fill="none" stroke="#4A4A4A" stroke-width="3"/>
+      <circle cx="78" cy="56" r="15" fill="none" stroke="#4A4A4A" stroke-width="3"/>
+      <line x1="57" y1="54" x2="63" y2="54" stroke="#4A4A4A" stroke-width="3"/>
+      <line x1="27" y1="52" x2="17" y2="47" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+      <line x1="93" y1="52" x2="103" y2="47" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M51 74 Q60 71 69 74 Q60 87 51 74 Z" fill="#FF9F1C"/>
+      <path d="M51 74 Q60 80 69 74" fill="none" stroke="#E0830A" stroke-width="1.5"/>
+      <path d="M12 128 Q12 96 60 94 Q108 96 108 128 Z" fill="#3FA64B"/>
+      <path d="M12 128 Q12 96 60 94 Q108 96 108 128 Z" fill="none" stroke="#2E8B3D" stroke-width="1"/>
+      <g transform="translate(60,110)">
+        <path d="M0 0 Q-11 -11 -15 -2 Q-11 7 0 2 Z" fill="#FF8C42"/>
+        <path d="M0 0 Q11 -11 15 -2 Q11 7 0 2 Z" fill="#FF5A4E"/>
+      </g>
+    </symbol>
+
+    <symbol id="mascot-full" viewBox="0 0 200 260">
+      <rect x="70" y="186" width="14" height="28" rx="6" fill="#FFC97A"/>
+      <rect x="116" y="186" width="14" height="28" rx="6" fill="#FFC97A"/>
+      <g>
+        <ellipse cx="77" cy="228" rx="21" ry="13" fill="#3FA64B"/>
+        <path d="M61 230 Q77 242 96 230 L96 223 Q77 234 61 223 Z" fill="#FF5A4E"/>
+        <line x1="67" y1="221" x2="86" y2="221" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g>
+        <ellipse cx="123" cy="228" rx="21" ry="13" fill="#3FA64B"/>
+        <path d="M107 230 Q123 242 142 230 L142 223 Q123 234 107 223 Z" fill="#FF5A4E"/>
+        <line x1="113" y1="221" x2="132" y2="221" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <path d="M38 198 Q30 128 100 124 Q170 128 162 198 Q100 218 38 198 Z" fill="#3FA64B"/>
+      <ellipse cx="30" cy="166" rx="15" ry="21" fill="#FFD23F"/>
+      <ellipse cx="170" cy="166" rx="15" ry="21" fill="#FFD23F"/>
+      <g transform="translate(100,168)">
+        <path d="M0 0 Q-17 -17 -23 -4 Q-17 11 0 4 Z" fill="#FF8C42"/>
+        <path d="M0 0 Q17 -17 23 -4 Q17 11 0 4 Z" fill="#FF5A4E"/>
+        <path d="M0 4 Q-11 15 -15 24 Q-4 21 0 10 Z" fill="#FF8C42"/>
+        <path d="M0 4 Q11 15 15 24 Q4 21 0 10 Z" fill="#FF5A4E"/>
+      </g>
+      <use href="#mascot-face" x="20" y="-6" width="160" height="160"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- Landing screen -->
+  <section id="landing" class="landing">
+    <div class="landing-inner">
+      <p class="eyebrow">SK hynix</p>
+      <h1 class="headline">반가워요, 신입님!<br><span class="accent">HY-아리</span>에게 물어보세요</h1>
+      <p class="subtext">회사 용어, 연차, 복지<br>뭐든 눈치 안 보고 물어보세요</p>
+
+      <div class="hero-wrap">
+        <span class="sparkle sp1">✦</span>
+        <span class="sparkle sp2">✦</span>
+        <span class="sparkle sp3">✦</span>
+        <div class="hero-glow"></div>
+        <img class="hero-photo" src="assets/character.png" alt="HY-아리"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg class="hero-photo hero-fallback" viewBox="0 0 200 260"><use href="#mascot-full"/></svg>
+      </div>
+
+      <button id="start-btn" class="btn-start">HY-아리에게 물어보기 →</button>
+      <p class="caption">사내 정보 기반으로 답해드려요 · 24시간</p>
+    </div>
+  </section>
+
+  <!-- Chat screen -->
+  <section id="chat-screen" class="chat-screen hidden">
+    <header class="chat-header">
+      <button id="back-btn" class="back-btn" aria-label="뒤로가기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="header-center">
+        <div class="header-name">HY-아리</div>
+        <div class="header-sub"><span class="dot-online"></span>온라인</div>
+      </div>
+    </header>
+
+    <div id="messages" class="messages" aria-live="polite"></div>
+
+    <div class="quick-replies" id="quick-replies"></div>
+
+    <form id="input-form" class="input-row" autocomplete="off">
+      <input id="user-input" type="text" placeholder="메시지를 입력하세요" maxlength="200">
+      <button type="submit" class="send-btn" aria-label="전송">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      </button>
+    </form>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
